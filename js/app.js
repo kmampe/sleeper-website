@@ -1,6 +1,7 @@
 import { DEFAULT_SEASON, DEFAULT_SPORT } from './config.js';
 import { fetchUser, fetchUserLeagues } from './api.js';
-import { form, leagueList, setStatus, clearLeagueList, renderLeagues } from './ui.js';
+import { form, leagueList, setStatus, clearLeagueList, renderLeagues } from './ui/home-ui.js';
+import './pages/home.js';
 
 async function loadUserAndLeagues(username) {
   setStatus('Loading user...');
@@ -50,5 +51,5 @@ leagueList.addEventListener('click', (event) => {
   const leagueName = button.dataset.leagueName || 'League';
   const params = new URLSearchParams({ leagueId, leagueName });
 
-  window.location.href = `./league.html?${params.toString()}`;
+  window.location.href = `./league/index.html?${params.toString()}`;
 });

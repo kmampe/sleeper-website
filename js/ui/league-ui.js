@@ -1,13 +1,18 @@
-import { fetchLeagueDetails } from './api.js';
+import { fetchLeagueDetails } from '../api.js';
 
 const statusMessage = document.getElementById('status');
 const leagueTitle = document.getElementById('league-title');
 const leagueDetails = document.getElementById('league-details');
 
-function setStatus(message, isError = false) {
+export function setStatus(message, isError = false) {
   if (!statusMessage) return;
   statusMessage.textContent = message;
   statusMessage.style.color = isError ? '#b42318' : '#344054';
+}
+
+export function setTitleError(message) {
+  if (leagueTitle) leagueTitle.textContent = message;
+  if (leagueDetails) leagueDetails.innerHTML = '';
 }
 
 function appendDetail(label, value) {
@@ -23,11 +28,11 @@ function appendDetail(label, value) {
   leagueDetails.appendChild(dd);
 }
 
-function renderLeagueDetails(league) {
-  if (!leagueDetails || !leagueTitle) return;
+export function renderLeagueDetails(league) {
+  if (!leagueTitle || !leagueDetails) return;
 
-  leagueDetails.innerHTML = '';
   leagueTitle.textContent = league.name || 'Unnamed league';
+  leagueDetails.innerHTML = '';
 
   appendDetail('League ID', league.league_id);
   appendDetail('Season', league.season);
