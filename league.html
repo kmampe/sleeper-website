@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>League Details</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>League Details</h1>
+      <p>Custom frontend for the public Sleeper API</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <a href="./index.html">← Back to league list</a>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <h2 id="league-title">Loading...</h2>
+        <dl id="league-details" class="list"></dl>
+      </section>
+    </main>
+
+    <script type="module" src="./js/league.js"></script>
+  </body>
+</html>
